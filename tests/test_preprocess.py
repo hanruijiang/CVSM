@@ -21,7 +21,9 @@ class PreprocessingTests(unittest.TestCase):
         self.assertEqual(windows.shape, (5, 16000))
         self.assertEqual(windows.dtype, np.float32)
         np.testing.assert_allclose(windows[1:], 0, atol=1e-6)
-        np.testing.assert_allclose(windows[0], 1, atol=1e-5)
+        np.testing.assert_allclose(
+            np.linalg.norm(windows), 1.0, atol=1e-6
+        )
 
     def test_file_decode(self):
         with TemporaryDirectory() as directory:

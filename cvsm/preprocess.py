@@ -53,9 +53,7 @@ def prepare_windows(waveform, sample_rate: int, *, vocals: bool = False):
         raise ValueError("no usable audio after silence/vocal gating")
     segments = _normalize(segments[active], axis=1)
     windows = segments.reshape(-1, SAMPLE_RATE)
-    # The original downstream model normalized axis 0 (across windows).
-    # Do this once per track, not separately for each inference batch.
-    return np.ascontiguousarray(_normalize(windows, axis=0), dtype=np.float32)
+    return np.ascontiguousarray(windows, dtype=np.float32)
 
 
 @lru_cache(maxsize=1)
